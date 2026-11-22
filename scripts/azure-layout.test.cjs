@@ -20,10 +20,12 @@ test('each former small-module resource has a unique migration to a declared roo
     assert.equal(moves.filter(move => move.from.startsWith(`module.${module}.`)).length, count, module);
   }
   const resources = [...all.matchAll(/resource "([^"]+)" "([^"]+)"\s*\{/g)].map(([, type, name]) => `${type}.${name}`);
-  // 35 migrated resources, eight existing root/hosting resources, and the
-  // intentionally new private dataset container (which needs no moved block).
-  assert.equal(resources.length, 44);
+  // 35 migrated resources, eight existing root/hosting resources, and two
+  // intentionally new ones that need no moved block: the private dataset
+  // container and the API's read-only cost access for the admin cost page.
+  assert.equal(resources.length, 45);
   assert.ok(resources.includes('azurerm_storage_container.training_datasets'));
+  assert.ok(resources.includes('azurerm_role_assignment.api_cost_reader'));
   const trainingStorage = read('training-storage.tf');
   assert.match(trainingStorage, /container_access_type\s*=\s*"private"/);
   assert.match(trainingStorage, /storage_account_id\s*=\s*azurerm_storage_account\.documents\.id/);

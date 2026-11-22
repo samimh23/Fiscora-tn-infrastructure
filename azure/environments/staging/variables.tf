@@ -291,6 +291,18 @@ variable "vertex_ai_embedding_model" {
   default     = "gemini-embedding-001"
 }
 
+variable "gcp_billing_export_dataset" {
+  description = "BigQuery dataset (\"project.dataset\") receiving the Google Cloud billing export, read for the admin cost page."
+  type        = string
+  default     = "fiscora-ai.billing_export"
+}
+
+variable "gcp_monthly_budget_usd" {
+  description = "Google Cloud monthly budget shown on the admin cost page; keep equal to the GCP stack's monthly_budget_usd."
+  type        = number
+  default     = 50
+}
+
 variable "rag_reranker" {
   description = "Assistant reranker: \"vertex\" uses the Vertex AI Ranking API, \"none\" keeps the hybrid-search order (instant rollback switch)."
   type        = string

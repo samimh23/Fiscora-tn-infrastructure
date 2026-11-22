@@ -2,6 +2,7 @@ locals {
   required_services = toset([
     "aiplatform.googleapis.com",
     "artifactregistry.googleapis.com",
+    "bigquery.googleapis.com",
     "billingbudgets.googleapis.com",
     "cloudbuild.googleapis.com",
     "logging.googleapis.com",
@@ -130,6 +131,36 @@ resource "google_project_iam_member" "azure_api_vertex_user" {
 resource "google_project_iam_member" "azure_api_ranking_viewer" {
   project = var.project_id
   role    = "roles/discoveryengine.viewer"
+  member  = "serviceAccount:${google_service_account.azure_api.email}"
+
+  depends_on = [google_project_service.required]
+}
+
+# Receives the Cloud Billing export (enabled once in the console by a billing
+# administrator: Billing > Billing export > BigQuery > Standard usage cost).
+# The Azure API reads it, through the existing federation, for the admin cost page.
+resource "google_bigquery_dataset" "billing_export" {
+  project                    = var.project_id
+  dataset_id                 = "billing_export"
+  friendly_name              = "Cloud Billing export"
+  description                = "Standard usage cost export of the billing account, read by the Fiscora admin cost page."
+  location                   = "EU"
+  delete_contents_on_destroy = false
+
+  depends_on = [google_project_service.required]
+}
+
+resource "google_bigquery_dataset_iam_member" "azure_api_billing_reader" {
+  project    = var.project_id
+  dataset_id = google_bigquery_dataset.billing_export.dataset_id
+  role       = "roles/bigquery.dataViewer"
+  member     = "serviceAccount:${google_service_account.azure_api.email}"
+}
+
+# Running a query is billed to the project; the queries read a few MB a day.
+resource "google_project_iam_member" "azure_api_bigquery_job_user" {
+  project = var.project_id
+  role    = "roles/bigquery.jobUser"
   member  = "serviceAccount:${google_service_account.azure_api.email}"
 
   depends_on = [google_project_service.required]

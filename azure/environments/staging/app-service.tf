@@ -59,6 +59,10 @@ locals {
     VERTEX_AI_TIMEOUT_MS                      = "60000"
     RAG_RERANKER                              = var.rag_reranker
     RAG_RERANK_TIMEOUT_MS                     = "2500"
+    AZURE_COST_SCOPE                          = azurerm_resource_group.this.id
+    AZURE_MONTHLY_BUDGET_USD                  = tostring(var.budget_amount_usd)
+    GCP_BILLING_EXPORT_DATASET                = var.gcp_billing_export_dataset
+    GCP_MONTHLY_BUDGET_USD                    = tostring(var.gcp_monthly_budget_usd)
     DOCUMENT_EXTRACTION_MAX_ATTEMPTS          = "4"
     DOCUMENT_EXTRACTION_LEASE_MINUTES         = "30"
     }, {

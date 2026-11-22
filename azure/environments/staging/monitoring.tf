@@ -63,3 +63,12 @@ resource "azurerm_consumption_budget_resource_group" "monthly" {
     contact_emails = var.budget_contact_emails
   }
 }
+
+# The API reads this resource group's spend for the platform admin cost page.
+# Cost Management Reader only reads costs and budgets; it cannot change them.
+resource "azurerm_role_assignment" "api_cost_reader" {
+  scope                = azurerm_resource_group.this.id
+  role_definition_name = "Cost Management Reader"
+  principal_id         = azurerm_user_assigned_identity.application.principal_id
+  principal_type       = "ServicePrincipal"
+}

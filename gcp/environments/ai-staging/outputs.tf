@@ -38,3 +38,8 @@ output "azure_wif_provider_audience" {
   description = "Canonical provider audience configured in the Azure API."
   value       = "//iam.googleapis.com/${google_iam_workload_identity_pool_provider.azure_container_apps.name}"
 }
+
+output "billing_export_dataset" {
+  description = "Dataset to select when enabling the Cloud Billing export to BigQuery."
+  value       = "${var.project_id}.${google_bigquery_dataset.billing_export.dataset_id}"
+}
