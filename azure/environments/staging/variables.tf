@@ -197,6 +197,24 @@ variable "smtp_password_secret_name" {
   default     = "smtp-password"
 }
 
+variable "stripe_secret_key_secret_name" {
+  description = "Key Vault secret populated out-of-band with the Stripe test-mode secret key."
+  type        = string
+  default     = "stripe-secret-key"
+}
+
+variable "stripe_currency" {
+  description = "Currency charged by Stripe Checkout; Stripe cannot settle TND."
+  type        = string
+  default     = "eur"
+}
+
+variable "stripe_rate_per_tnd" {
+  description = "Conversion rate applied to TND plan prices before charging through Stripe."
+  type        = string
+  default     = "0.3"
+}
+
 # Upload protection and frontend DNS. Keep malware scanning enabled.
 
 variable "malware_scan_enabled" {

@@ -65,6 +65,10 @@ locals {
     GCP_MONTHLY_BUDGET_USD                    = tostring(var.gcp_monthly_budget_usd)
     DOCUMENT_EXTRACTION_MAX_ATTEMPTS          = "4"
     DOCUMENT_EXTRACTION_LEASE_MINUTES         = "30"
+    # Stripe Checkout in test mode: the key is stored out-of-band in Key Vault.
+    STRIPE_SECRET_KEY   = "@Microsoft.KeyVault(SecretUri=${azurerm_key_vault.secrets.vault_uri}secrets/${var.stripe_secret_key_secret_name})"
+    STRIPE_CURRENCY     = var.stripe_currency
+    STRIPE_RATE_PER_TND = var.stripe_rate_per_tnd
     }, {
     # No migrations or workers are permitted while the candidate is quarantined.
     DB_MIGRATIONS_RUN                   = tostring(local.activate_app_service)
